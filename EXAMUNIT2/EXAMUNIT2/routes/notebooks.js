@@ -6,7 +6,7 @@ const Product = require('../models/Notebook');
 // GET /api/notebook/:id
 router.get('/:id', async (req, res) => {
     try {
-        const notebook = await Product.findById(req.params.id);
+        const notebook = await Product.findOne({ id: parseInt(req.params.id) });
         if (!notebook) {
             return res.status(404).json({ message: 'Notebook not found' });
         }
